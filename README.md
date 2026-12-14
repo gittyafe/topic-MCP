@@ -1,94 +1,65 @@
-                                                                                                                                                      מיכל חיימוביץ && גיטי יפה
+# AI Question Generator & Evaluator
 
-AI Question Generator & Evaluator (Hebrew / עברית)
-        מערכת מבוססת בינה מלאכותית המקבלת נושא ללמידה, מייצרת עבורו שלוש שאלות ברמות קושי עולות (קל, בינוני, קשה), ומאפשרת למשתמש להזין תשובות. המערכת בודקת את התשובות ומחזירה ציון (0-10) ומשוב מפורט ומנומק.
+**Authors:** Michal Haimovich & Gitty Yafe
 
-                                                                                                                                                        ספריות וטכנולוגיות
-                                                                                                                                                        צד שרת (Backend):
+An AI-powered system that accepts a study topic, generates three questions at progressive difficulty levels (easy, medium, hard), and lets the user submit answers. The system then evaluates each answer and returns a score (0–10) with detailed, structured feedback.
 
-FastAPI: תשתית להקמת שרת ה-API בצורה מהירה ויעילה.
+The quiz is available both as a web app (FastAPI + Streamlit) and as an **MCP server** that AI agents can call as tools.
 
-google-genai: ספריית ההתממשקות הרשמית למודלים של Google Gemini (בפרויקט זה נעשה שימוש ב-gemini-2.5-flash).
+## Libraries and Technologies
 
-slowapi: מנגנון הגבלת קצב (Rate Limiting) כדי למנוע עומס על השרת (מוגדר ל-5 בקשות בדקה).
+**Backend**
 
-python-dotenv: לטעינת משתני סביבה (כגון מפתח ה-API) מתוך קובץ .env בצורה מאובטחת.
+- **FastAPI** – framework for building the API server.
+- **google-genai** – the official client library for Google's Gemini models (using `gemini-2.5-flash`).
+- **slowapi** – rate limiting to protect the server from abuse (5 requests per minute).
+- **python-dotenv** – loads environment variables (like the API key) from a `.env` file.
+- **MCP Python SDK** – exposes the quiz as tools for AI agents.
 
-                                                                                                                                                      צד לקוח (Frontend):
+**Frontend**
 
-streamlit: ספרייה ליצירת ממשק משתמש (UI) אינטראקטיבי מבוסס Python.
+- **Streamlit** – interactive Python-based user interface.
+- **requests** – sends HTTP requests from the frontend to the FastAPI backend.
 
-requests: ספרייה לשליחת בקשות HTTP מצד הלקוח אל שרת ה-FastAPI.
+## Project Structure
 
-                                                                                                                      הוראות הרצה
-                                                                                                                      התקנת תלויות:
-                                                                                                                    פתח את הטרמינל והרץ את הפקודה הבאה כדי להתקין את כל הספריות הנדרשות:
+| File | Purpose |
+|------|---------|
+| `quiz_core.py` | Shared logic: prompts, Gemini calls, JSON parsing, token-cost tracking with a budget limit |
+| `app.py` | FastAPI backend (`/chat_topic`, `/chat_answers`) |
+| `frontend.py` | Streamlit UI |
+| `mcp_server.py` | MCP server exposing `create_quiz` and `grade_answer` |
+| `find.py` | Helper script that lists the Gemini models available for your key (not part of the app) |
 
-Bash
-pip install fastapi uvicorn google-genai slowapi python-dotenv streamlit requests
-                                                                                                      הגדרת משתני סביבה:
-                                                                                                      צור קובץ בשם .env בתיקיית הפרויקט והוסף לתוכו את מפתח ה-API של גוגל:
+## How to Run
 
-                                                                                                      קטע קוד
+**1. Install dependencies**
+
+```bash
+pip install -r requirements.txt
+```
+
+**2. Environment setup** – create a `.env` file in the project folder with your Google API key:
+
+```
 GEMINI_KEY=your_api_key_here
-                                                                                                      הפעלת השרת (Backend):
-                                                                                                      בטרמינל, הרץ את שרת ה-FastAPI (יש לוודא שאתה בתיקייה בה נמצא הקובץ backend.py):
+```
 
-Bash
-uvicorn backend:app --reload
-                                                                                                                                השרת ירוץ על פורט 8000 (http://127.0.0.1:8000).
+**3. Run the backend server**
 
-                                                                                                                                                  הפעלת ממשק המשתמש (Frontend):
-                                                                                                                                  פתח חלון טרמינל חדש והרץ את אפליקציית ה-Streamlit:
+```bash
+uvicorn app:app --reload
+```
 
-Bash
+The server runs on port 8000 (http://127.0.0.1:8000).
+
+**4. Run the frontend UI** – in a new terminal window:
+
+```bash
 streamlit run frontend.py
-                                                                                                                                              הדפדפן ייפתח אוטומטית עם ממשק המשתמש.
+```
 
-AI Question Generator & Evaluator (English)
-An AI-powered system that accepts a study topic, generates three questions at progressive difficulty levels (easy, medium, hard), and allows the user to submit answers. The system then evaluates the answers, returning a score (0-10) alongside detailed, structured feedback.
-
-Libraries and Technologies
-Backend:
-
-FastAPI: Framework for building the API server efficiently.
-
-google-genai: The official client library for interacting with Google's Gemini models (utilizing gemini-2.5-flash).
-
-slowapi: Rate limiting mechanism to protect the server from abuse (configured to 5 requests per minute).
-
-python-dotenv: Loads environment variables (like the API key) securely from a .env file.
-
-Frontend:
-
-streamlit: Framework for quickly building the interactive Python-based User Interface.
-
-requests: Used by the frontend to send HTTP REST requests to the FastAPI backend.
-
-How to Run
-Install Dependencies:
-Open your terminal and run the following command to install the required libraries:
-
-Bash
-pip install fastapi uvicorn google-genai slowapi python-dotenv streamlit requests
-Environment Setup:
-Create a .env file in the root directory of your project and add your Google API key:
-
-קטע קוד
-GEMINI_KEY=your_api_key_here
-Run the Backend Server:
-In your terminal, start the FastAPI server (assuming the file is named backend.py):
-
-Bash
-uvicorn backend:app --reload
-The server will run on port 8000 (http://127.0.0.1:8000).
-
-Run the Frontend UI:
-Open a new terminal window and start the Streamlit application (assuming the file is named frontend.py):
-
-Bash
-streamlit run frontend.py
-A browser window will open automatically displaying the UI.
+A browser window opens automatically with the UI.
 
 ## MCP Server (use the quiz from AI agents)
 
@@ -102,7 +73,6 @@ The shared logic lives in `quiz_core.py` and is used by both the FastAPI backend
 Run it with the MCP Inspector:
 
 ```bash
-pip install -r requirements.txt
 mcp dev mcp_server.py
 ```
 
