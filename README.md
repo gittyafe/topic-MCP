@@ -89,3 +89,27 @@ Open a new terminal window and start the Streamlit application (assuming the fil
 Bash
 streamlit run frontend.py
 A browser window will open automatically displaying the UI.
+
+## MCP Server (use the quiz from AI agents)
+
+The quiz is also available as an **MCP server**, so AI agents such as Claude Code or Claude Desktop can call it as tools:
+
+- `create_quiz(topic)` – generates three questions (easy, medium, hard) about a topic.
+- `grade_answer(question, answer)` – returns a 0–10 score and detailed feedback.
+
+The shared logic lives in `quiz_core.py` and is used by both the FastAPI backend (`app.py`) and the MCP server (`mcp_server.py`). It also tracks token costs and stops when the budget is reached.
+
+Run it with the MCP Inspector:
+
+```bash
+pip install -r requirements.txt
+mcp dev mcp_server.py
+```
+
+Add it to Claude Code:
+
+```bash
+claude mcp add quiz -- python /full/path/to/mcp_server.py
+```
+
+Then ask the agent, for example: "Make me a quiz on recursion and grade my answer".
