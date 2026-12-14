@@ -1,7 +1,9 @@
 fastapi
 uvicorn
 python-dotenv
+google-genai
 google-generativeai
 slowapi
 streamlit
 requests
+mcp[cli]>=2
